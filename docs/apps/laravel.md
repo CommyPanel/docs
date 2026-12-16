@@ -1,6 +1,6 @@
 ---
 title: "Laravel apps"
-description: "Deploy a Laravel app with a database step, services (scheduler, queue worker, Horizon), volumes, a .env editor and a release script."
+description: "Deploy a Laravel app with a database step, services (scheduler, queue worker, Horizon), volumes, a .env editor and a deployment script."
 ---
 
 # Laravel apps
@@ -17,7 +17,7 @@ Creating a Laravel app adds steps to the wizard:
 4. **Services**: processes that run beside the web server, each in its own container from the same release. Each service is a card with a switch; a service that is off is faded and its command is closed. The **scheduler** (`php artisan schedule:work`) is on by default; a **queue worker**, **Horizon**, **Pulse** and **Inertia SSR** are listed when your code uses them, switched off until you switch them on. **Customize** opens a service's command, grace time and memory limit, and you can add your own. Commands run without a shell, in the app's folder. The same step asks about **Redis**: none, one of your own Redis apps, or a new Redis made for this app (suggested when your code uses it, for example with Horizon or predis).
 5. **Volumes**: the `storage` folder is suggested, so uploads, logs and caches survive releases. Remove it, change it or add others.
 6. **Domain**, as for any app. A wildcard (`*.example.com`) works too; see _Domains and HTTPS_.
-7. **Review**: a summary, the **release script**, and your variables as a `.env` text. Then CommyPanel builds and deploys.
+7. **Review**: a summary, the **deployment script**, and your variables as a `.env` text. Then CommyPanel builds and deploys.
 
 ## Redis
 
@@ -54,9 +54,9 @@ All are optional. Add them on the Environment tab.
 
 A Laravel app's **Environment** tab shows the variables as one `.env` text, with comments and order kept. The values are secrets, so the text is loaded only after you confirm your password, and that is recorded in the audit log (names only for changes, never values). The first text is generated for you: `APP_KEY`, `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`, `LOG_CHANNEL=stderr` (so logs reach the Logs tab), and queue, cache and session drivers matching the services you chose. Saving applies the difference; press **Apply changes** (or deploy) for the running app to use it. Variables from links, such as the `DB_` ones, are not part of the text.
 
-## The release script
+## The deployment script
 
-Before every release goes live, CommyPanel runs your **release script**, one command per line, in a container from the new image with your variables, volumes and links. The default is `php artisan migrate --force`. Any shell syntax works. If a line fails, nothing changes and the old release keeps serving. Edit it on the Review step or on the app's Settings tab.
+Before every release goes live, CommyPanel runs your **deployment script**, one command per line, in a container from the new image with your variables, volumes and links. The default is `php artisan migrate --force`. Any shell syntax works. If a line fails, nothing changes and the old release keeps serving. Edit it on the Review step or on the app's **Deployment script** page under Configuration. It runs in the finished image, so build tools such as `pnpm` or `vite` are not there; your assets are built earlier. More in [Deployment script and release command](release-command.md).
 
 Rolling back brings back the old code but not the old database: write migrations that the previous release can still run against (add first, remove in a later release).
 
@@ -67,6 +67,7 @@ Each release starts the web container and its enabled services, checks the web c
 - **Workers** may run beside the old release's workers for a moment and stop gracefully (the grace time is a setting per service).
 - The **scheduler**, **Horizon**, **Pulse** and **Inertia SSR** must never run twice, so the old one is stopped at go-live and the new one starts right after: expect a gap of a few seconds.
 - A rollback restores every service of the old release.
+- Every service answers on the app's network by its name, the same in every release (`http://ssr:13714` for Inertia SSR), so the web process and the other services can reach it.
 - Stop, start, restart, deactivate and delete cover all of an app's containers. The Logs tab, the Terminal and the Usage tab have a selector for the container.
 
 ## A database server for one app
@@ -76,6 +77,6 @@ The dedicated option makes a database server only this app uses. Its user may **
 ## Good to know
 
 - Uploads over 1 MB also need a higher limit in CommyPanel's own nginx: new Laravel apps get `client_max_body_size 100m;` on the Nginx tab, which you can change.
-- Inertia SSR runs in its own container: set `INERTIA_SSR_URL` to that service's address (the Services page shows it).
+- **Inertia SSR** runs in its own container. Switch the **Inertia SSR** service on (or add one of your own that runs `php artisan inertia:start-ssr`) and the build keeps the SSR bundle (`bootstrap/ssr`) and Node in the image. Your build script must make the bundle: `vite build --ssr`, in `build` or in a `build:ssr` script; the build log says so when it does not. Then set `INERTIA_SSR_URL=http://ssr:13714` for the app, using the service's own name if you called it something else. To see that pages are rendered on the server, fetch the page with `curl` and look for your content inside `<div id="app">`; to check the connection, run `php artisan inertia:check-ssr` in the app's Terminal.
 - **Not supported yet:** Laravel Reverb (it needs a public websocket port), Laravel Octane (bring your own Dockerfile to run it) and private Composer packages (`auth.json`).
 - The web server and php-fpm run together in one container: if either stops, the container stops and is started again.
