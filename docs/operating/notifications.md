@@ -30,7 +30,7 @@ result" also _deployment succeeded_.
 
 ## Events
 
-A new target listens to the events marked "on".
+A new target listens to the events marked "on". A target made before 0.11.0 keeps the events it had: switch the two server events on if you want them.
 
 | Event                    | Default | When                                                                                      |
 | ------------------------ | ------- | ----------------------------------------------------------------------------------------- |
@@ -47,6 +47,8 @@ A new target listens to the events marked "on".
 | `backup.failed`          | on      | The nightly panel backup, a database dump, a volume archive or the off-server copy failed |
 | `database.stopped`       | on      | A database server the panel thinks is running has no running container                    |
 | `database.recovered`     | off     | It runs again                                                                             |
+| `server.updates_available` | on    | Security updates, or upgrades from another repository such as Docker's, are waiting for nginx, PHP or Docker |
+| `server.restart_needed`  | on      | An update replaced the program of nginx, PHP-FPM or Docker, but the running service still uses the old one |
 
 ## How detection works
 
@@ -60,6 +62,7 @@ something **changes**, never on every check:
 - **Database servers**: a server whose container is not running for 2 checks in a row sends one message,
   and one more when it runs again. If Docker itself is down nothing is reported about servers (the panel
   already shows that on every page).
+- **Updates**: one message when the set of waiting security updates (or of services that need a restart) changes, and a reminder once a week while it stays the same. See [Server updates](server-updates.md).
 - **Disk**: one message when a level is crossed upwards, and one when it falls back. It must fall a few
   points under the limit before it counts as recovered, so a disk hovering at the limit stays quiet.
 - **Certificates**: a failed attempt sends one message, and the same failure is not repeated for 24 hours

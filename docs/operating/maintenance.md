@@ -1,6 +1,6 @@
 ---
 title: "Maintenance"
-description: "PHP security updates, the nightly jobs, disk space, Docker outages, and how to uninstall."
+description: "PHP and nginx security updates, the scheduled jobs, disk space, Docker outages, and how to uninstall."
 ---
 
 # Maintenance
@@ -24,6 +24,10 @@ sudo apt-get update && sudo apt-get upgrade
 sudo systemctl restart php8.5-fpm commypanel-queue@1 commypanel-queue@2 commypanel-scheduler
 ```
 
+## nginx, Docker and other updates
+
+The **Updates** tab under **Server** shows which updates of nginx, PHP and Docker are waiting and which services need a restart, and can alert you through your notification channels. CommyPanel never installs them for you. See [Server updates](server-updates.md). The installer also warns about an nginx without the fix for a critical flaw (today nginx2root, CVE-2026-123007 and CVE-2026-123633, an HTTP/2 flaw that allows remote code execution), without refusing to install.
+
 ## Disk space
 
 The panel warns on every page once the disk that holds its data is **85%** full, and shows an error at **95%** (`DISK_WARN_PERCENT`, `DISK_CRITICAL_PERCENT`). **Server → Disk** shows usage and the biggest app volumes. What fills a disk fastest:
@@ -34,7 +38,7 @@ The panel warns on every page once the disk that holds its data is **85%** full,
 
 ## Scheduled jobs
 
-The scheduler (`commypanel-scheduler`) runs, among others: the domain re-check every five minutes, certificate renewals daily, the nightly panel backup at 03:30 and database dumps at 04:00.
+The scheduler (`commypanel-scheduler`) runs, among others: the domain re-check every five minutes, certificate renewals daily, the nightly panel backup at 03:30 and database dumps at 04:00, and an hourly look for pending updates of nginx, PHP and Docker.
 
 ## Docker is down
 
