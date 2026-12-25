@@ -33,6 +33,10 @@ Environment variables, database passwords, tokens and keys are **encrypted at re
 
 [Roles and permissions](../operating/users-and-roles.md) are enforced on every route. Dangerous actions need your password again, and everything privileged is written to the **audit log**. Optional two-factor authentication, login rate limiting, and rules that stop anyone from granting more access than they hold.
 
+## What answers on the network
+
+nginx serves your apps, the panel on its domain and on its own port, and the database tools. A name that no site serves is refused over HTTPS and gets a 404 over HTTP. The panel's domain can additionally be [limited to listed addresses and put behind a password](../operating/panel-access.md).
+
 ## Outbound calls are few and guarded
 
 The panel contacts the outside by itself in only a few cases, all switchable or user-started: update checks (GitHub), the server's public address (only behind a NAT), S3 copies, notification webhooks, and GitHub when you use the GitHub connection. These use https, never follow redirects, and refuse this server and reserved addresses.

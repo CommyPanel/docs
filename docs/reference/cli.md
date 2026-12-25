@@ -1,6 +1,6 @@
 ---
 title: "Command line"
-description: "The commypanel command: set-up link, admin reset, status, logs, upgrade, backup and restore."
+description: "The commypanel command: set-up link, admin and access reset, status, logs, upgrade, backup and restore."
 ---
 
 # Command line
@@ -12,6 +12,8 @@ sudo commypanel <command>
 
   setup-url              Print a one-time link to create the first admin account
   admin:reset EMAIL      Set a new random password for an admin and switch off its 2FA
+  access:reset [password|addresses]
+                         Lift the nginx password and address limit of the panel's domain
   status                 Show the version, services and panel address
   logs                   Follow the logs of all CommyPanel services
   upgrade [--version X]  Upgrade to the latest (or a given) release
@@ -32,6 +34,16 @@ sudo commypanel admin:reset admin@example.com
 ```
 
 Sets a **new random password** for that admin, prints it, and turns off their two-factor authentication. This is the way back in if you lose access. It is the only way to recover the super user, which cannot be changed from the panel.
+
+## access:reset
+
+```bash
+sudo commypanel access:reset             # both
+sudo commypanel access:reset password    # only the nginx password
+sudo commypanel access:reset addresses   # only the address list
+```
+
+Lifts the [limits on the panel's domain](../operating/panel-access.md), for when you are locked out of it. Accounts and passwords inside the panel are not touched; for those use `admin:reset`.
 
 ## status
 

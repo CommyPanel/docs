@@ -24,6 +24,8 @@ sudo journalctl -u commypanel-agent -n 50   # why (use the unit that is down)
 
 - **The panel does not load.** Check the firewall: the panel port (**8443** by default) must be open. `sudo ufw allow 8443/tcp`. Then check `sudo commypanel status`.
 - **The browser warns about the certificate.** Expected until the panel has a domain of its own; see [Domains and HTTPS](domains/domains-and-https.md#the-panels-own-domain).
+- **The panel's domain answers 403, or asks for a password you do not have.** Its [access limits](operating/panel-access.md) are on. Lift them with `sudo commypanel access:reset`, or use the panel's address by IP on port 8443.
+- **A secure connection error on a name or on the bare IP address.** No app or panel serves that name over HTTPS. Add the domain to an app, or use the panel's domain or `https://<server address>:8443`.
 - **The setup link says it expired.** It works once and for an hour. Run `sudo commypanel setup-url` for a new one.
 - **Locked out.** `sudo commypanel admin:reset EMAIL` sets a new random password and turns off two-factor authentication for that account.
 - **A page says Docker is unavailable.** The panel keeps working when Docker does not. See [When Docker is down](apps/lifecycle.md#when-docker-is-down).

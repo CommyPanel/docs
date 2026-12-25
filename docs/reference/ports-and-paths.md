@@ -10,7 +10,7 @@ description: "Which ports CommyPanel uses, which files it keeps where, and its s
 | Port | What | Open to the internet? |
 |---|---|---|
 | **80** | Your apps over HTTP (redirects to HTTPS), and Let's Encrypt validation | Yes |
-| **443** | Your apps over HTTPS, and the panel once it has a domain | Yes |
+| **443** | Your apps over HTTPS, and the panel once it has a domain (names no site serves are refused) | Yes |
 | **8443** | The panel on its own port with a self-signed certificate (change it with the installer's `--panel-port`) | Yes, until the panel has a domain |
 | **2053** | The [database tools](../databases/tools.md) (`COMMYPANEL_TOOLS_PORT`) | Only if you use them |
 | `8081` | The panel's loopback-only listener behind nginx (`PANEL_INTERNAL_PORT`) | No, 127.0.0.1 only |

@@ -17,6 +17,10 @@ A domain is **connected** once its DNS answers with the server's address. An **A
 
 If you use **Cloudflare's proxy** (the orange cloud), the domain shows as **proxied**: Cloudflare answers with its own addresses, so CommyPanel cannot check where the domain really points. Switch the record to **DNS only** (the grey cloud) until the certificate has been issued.
 
+## Names that belong to no app
+
+A domain can point at your server without any app using it. Over HTTPS, such a name (and the bare IP address on port 443) is refused during the handshake, so the visitor gets a connection error. Over HTTP it answers 404. It never shows the panel or another app.
+
 ## www and the bare domain
 
 When you add a domain you can also add its partner (the bare domain and its `www` form) and choose which one is the real address: the other **redirects** to it, so visitors end up in one place. Both names are connected to the app and covered by its certificate.
@@ -47,6 +51,8 @@ Add `*.example.com` as an app's domain (Apps → the app → Domains) and the ap
 ## The panel's own domain
 
 You can give the panel itself a domain (on the welcome page after installation, or later under **Domains → HTTPS**). The panel then gets its own certificate and is served on port 443 of that name. Until you do, it is served on the panel port (8443 by default) with a self-signed certificate, which is why your browser warns.
+
+You can put a password in front of that domain and allow only listed addresses: see [Limiting access to the panel](../operating/panel-access.md).
 
 Give the panel a domain if you use [deploy on push](../apps/deploy-on-push.md) or the [GitHub connection](../apps/github.md), because the Git host has to reach it over HTTPS.
 

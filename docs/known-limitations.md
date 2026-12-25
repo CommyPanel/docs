@@ -19,14 +19,17 @@ CommyPanel is pre-1.0 and under heavy development. What you should know before y
 - **Wildcard certificates** need a Cloudflare API token, or a TXT record you create by hand, and by hand **every renewal asks for a new record**. Only Cloudflare is connected automatically; other DNS providers use the manual way.
 - Plain names on a certificate are validated over HTTP, so each must already point at the server.
 
+## Access to the panel
+
+- The [password and address list](operating/panel-access.md) apply to the panel's domain only. The panel's port by IP stays open unless your firewall closes it, and a domain pointed at the server still reaches the panel when the port is added to it.
+- Behind a proxy such as Cloudflare, the address list sees the proxy's addresses.
+
 ## Databases and backups
 
-- A dump is restored into a **new** database only. There is no "replace the existing one" mode.
-- Backups copied to S3 storage are **not read back** by the panel. Download and load them by hand, as [Backups](operating/backups.md) shows. Restoring onto a **new server** is manual.
-- App volumes are archived on demand and restored by hand.
+- Backups copied to S3 storage can be listed and downloaded, but the panel does **not restore** from them. Download and load them by hand, as [Backups](operating/backups.md) shows. Restoring onto a **new server** is manual.
 - **pgAdmin is large** (about 600 MB), so the first time you open a PostgreSQL database it takes a while to download.
 - **Remote access** to a database opens a real port on the internet. It needs your firewall and hosting provider to allow the port, does not work through Cloudflare's proxy, and the address list and TLS are all that protects the login. If the server's address changes, open it again so the certificate matches.
-- The database tools are served on their **own port** (2053). Browsers share cookies between ports, so a flaw inside a tool could still fill your browser's cookie storage for that host. A separate host name would remove this, and is waiting on wildcard certificates.
+- The database tools are served on their **own port** (2053). Browsers share cookies between ports, so a flaw inside a tool could still fill your browser's cookie storage for that host. A separate host name would remove this.
 
 ## Safe deployments
 
