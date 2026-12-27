@@ -9,6 +9,7 @@ Each release has notes that say **what is new**, **what to do before you upgrade
 
 | Version | Highlights |
 |---|---|
+| [0.11.2](v0.11.2.md) | Restoring an older panel backup brings it up to date, commit hashes link to your Git host, dependency security updates |
 | [0.11.1](v0.11.1.md) | A password and an address list for the panel's domain, names with no app no longer show the panel, tabs that work on a phone, dependency security updates |
 | [0.11.0](v0.11.0.md) | Laravel apps (database step, services, `.env` editor, deployment script), a deployment script for Node.js, Python and .NET apps too, wildcard domains and certificates, server updates for nginx, PHP and Docker, metrics for Prometheus and Grafana, four more ready-made apps |
 | [0.10.1](v0.10.1.md) | A shorter menu on the app page, with related sections under drop-downs |

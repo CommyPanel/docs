@@ -87,6 +87,7 @@ const sidebars: SidebarsConfig = {
       collapsed: true,
       link: {type: 'doc', id: 'releases/index'},
       items: [
+        'releases/v0.11.2',
         'releases/v0.11.1',
         'releases/v0.11.0',
         'releases/v0.10.1',
