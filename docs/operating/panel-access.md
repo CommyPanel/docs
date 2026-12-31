@@ -36,4 +36,4 @@ Then set them again in the panel.
 
 ## Behind a proxy
 
-If the panel's domain goes through a proxy such as Cloudflare's, nginx sees the proxy's addresses and not the visitor's, so the address list cannot tell visitors apart. Switch the record to **DNS only**, or restrict access at the proxy instead.
+If the panel's domain goes through a proxy such as Cloudflare's, nginx sees the proxy's addresses and not the visitor's, so the address list cannot tell visitors apart. When you come through Cloudflare the page says so, does not offer to add the address it sees, and refuses a list that would lock you out or that holds a single Cloudflare address. Cloudflare's whole ranges are accepted, for a list that lets in only traffic from Cloudflare. Switch the record to **DNS only**, or restrict access at the proxy instead.
