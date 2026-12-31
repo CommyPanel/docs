@@ -46,7 +46,7 @@ The panel keeps working and shows a clear warning, with the service state and re
 
 ## Does it phone home?
 
-Only for what you switch on or start, all over https and never following redirects: a check for new releases (switchable, and off with `COMMYPANEL_UPDATE_CHECK=false`), a lookup of the server's address on servers behind a NAT (switchable), S3 copies of backups, notification webhooks, and GitHub when you use the GitHub connection. There is no telemetry. See [Security model](concepts/security.md#outbound-calls-are-few-and-guarded).
+Only for what you switch on or start, all over https and never following redirects: a check for new releases (switchable, and off with `COMMYPANEL_UPDATE_CHECK=false`), a lookup of the server's address on servers behind a NAT (switchable), S3 copies of backups, notification webhooks, GitHub when you use the GitHub connection, and the AI provider you connect for the [assistant](operating/assistant.md). There is no telemetry. See [Security model](concepts/security.md#outbound-calls-are-few-and-guarded).
 
 ## Can I use it without Git?
 

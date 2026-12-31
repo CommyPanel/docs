@@ -56,6 +56,7 @@ const sidebars: SidebarsConfig = {
         'operating/notifications',
         'operating/metrics',
         'operating/server-updates',
+        'operating/assistant',
         'operating/maintenance',
       ],
     },

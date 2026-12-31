@@ -23,6 +23,7 @@ This page is generated from the permission list in the panel's code, so it match
 | `apps.nginx`<br/>**Edit nginx directives** | Add custom nginx directives to an app's site: upload limits, timeouts, headers, redirects and extra locations. Only a list of safe directives is accepted and nginx tests the result before it is applied, but the app's traffic goes through it. |
 | `apps.logs`<br/>**Read app logs** | Read and download the output of an app's running container. Apps often print secrets, such as tokens or personal data, into their logs, and a download is recorded in the audit log. |
 | `apps.volumes`<br/>**Browse volume files** | See how much space an app's persistent volumes use, look at their files and download them. Volumes often hold databases, uploads and other private data, and a download is recorded in the audit log. |
+| `apps.source`<br/>**Let the assistant read code** | Let the AI assistant read an app's source code. It asks before it reads, what it reads is sent to the AI provider, and every read is recorded in the audit log. Files made to hold secrets, such as .env and private keys, are never read. |
 | `apps.terminal`<br/>**Open a terminal in an app** | Run commands in a shell inside an app's running container, with the app's environment variables (often secrets such as database passwords) and its volumes. Asks for the password unless it was confirmed recently, and opening one is recorded in the audit log. This is close to full control of the app. |
 | `apps.deactivate`<br/>**Deactivate and activate apps** | Take an app offline without deleting it, and bring it back. |
 | `apps.delete`<br/>**Delete apps** | Permanently delete an app with its releases, images, domains, certificate and variables. |
@@ -56,9 +57,11 @@ This page is generated from the permission list in the panel's code, so it match
 | `backups.manage`<br/>**Manage backups** | Take a backup now, download one and delete one. A backup holds everything in the panel's database, including the encrypted secrets of apps and databases, so downloading asks for the password and is recorded in the audit log. |
 | `github.manage`<br/>**Connect GitHub** | Create the panel's GitHub App, install it on an account and disconnect it. The app can read the code of the repositories you give it access to on GitHub, and anyone who may create apps can then deploy those repositories. |
 | `notifications.manage`<br/>**Manage notifications** | Choose where alerts are sent (Slack, Discord, Teams, ntfy, Telegram or any webhook) and which events each target gets, send a test message and switch a target off. Addresses are stored encrypted and never shown again; messages say what happened and link to the panel, never logs or secrets. |
+| `ai.use`<br/>**Use the assistant** | Ask the AI assistant questions. What is asked is sent to the connected AI provider and costs money there. The assistant shows nobody more than their own permissions allow. |
+| `ai.manage`<br/>**Manage the assistant** | Switch the AI assistant on or off, connect AI providers with their keys, choose which models people may use and set the limits. Keys are stored encrypted and never shown again. Using the assistant costs money at the provider. |
 | `server.key`<br/>**See the encryption key** | Show the panel's encryption key (APP_KEY). Anyone who holds it together with a copy of the panel's database can read every stored secret: environment variables, database passwords, tokens. Asks for the password unless it was confirmed recently, and every visit is recorded in the audit log as a high-risk action. |
 | `server.view`<br/>**View the server** | See host resources, service states, Docker and nginx status. |
-| `server.manage`<br/>**Manage Docker and nginx** | Reload nginx, test its configuration, remove unused images and read container logs. |
+| `server.manage`<br/>**Manage Docker and nginx** | Reload nginx, test its configuration, limit who reaches the panel's domain, remove unused images and read container logs. |
 
 ## Access
 
